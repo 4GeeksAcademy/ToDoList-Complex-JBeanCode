@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Todo } from "./Todo";
 
 //create your first component
@@ -11,12 +11,46 @@ const Home = () => {
       addTodo();
     }
   };
-  const addTodo = () => {
-    if (inputValue.length > 0) {
-      setTodos([...todos, {inputValue, isPinned: false}]);
-      setInputValue("");
+  const addTodo = async () => {
+    if (inputValue.length === 0){
+      alert("ToDo must be more than 0 letters");
+      return;
     }
+    const response = await fetch("https://playground.4geeks.com/todo/todos/JoshB",{
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        "label": inputValue,
+        "is_done": false
+      }),
+    });
+    if(!response.ok) {
+      console.log('error: ', response.status, response.statusText);
+      return;
+    }
+    const data = await response.json();
+    getToDos();
+    setInputValue("");
+    return data;
   };
+
+  const getToDos = async() => {
+    const response = await fetch("https://playground.4geeks.com/todo/users/JoshB");
+    if(!response.ok) {
+      console.log('error: ', response.status, response.statusText);
+      return;
+    }
+    const data = await response.json();
+    setTodos(data.todos);
+    return data;
+  }
+
+  useEffect(()=>{
+    getToDos()
+  },[])
+
   return (
     <div className="w-50 m-auto">
       <h1 className="text-center mt-5">To Do List!</h1>
@@ -40,12 +74,13 @@ const Home = () => {
       <div className="">
         {todos.map((todo, index) => (
           <Todo
-            todoValue={todo.inputValue}
+            todoValue={todo.label}
             setTodos={setTodos}
-            index={index}
-            key={index}
+            id={todo.id}
+            key={todo.id}
             todos={todos}
-			isPinned={todo.isPinned}
+			      isPinned={todo.is_done}
+            getToDos={getToDos}
           />
         ))}
       </div>

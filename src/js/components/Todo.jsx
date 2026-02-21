@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbtack } from "@fortawesome/free-solid-svg-icons";
 
-export const Todo = ({ todoValue, setTodos, todos, index, isPinned }) => {
+export const Todo = ({ todoValue, setTodos, todos, id, isPinned, getToDos }) => {
   // add useState with "onHover" - as a terniary to text if user is hovering and if so, then use the button tag in line 20. Potentially
   // add functionality for edit ability for clicking within the text or div.
   const [divHover, setDivHover] = useState(false);
@@ -11,27 +11,29 @@ export const Todo = ({ todoValue, setTodos, todos, index, isPinned }) => {
   const [editValue, setEditValue] = useState(todoValue);
 //  const [isPinned, setIsPinned] = useState(false);
 
-  const deleteTodos = () => {
-    console.log("todo to be deleted: ", index);
-    if (!isPinned) {
-      const newTodos = [...todos];
-      newTodos.splice(index, 1);
-      setTodos(newTodos);
+  const deleteTodos = async() => {
+    const response = await fetch("https://playground.4geeks.com/todo/todos/" + id, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      console.log("error: ", response.status, response.statusText);
       return;
-    } window.alert("Cannot delete a pinned task!")
+    }
+      getToDos();
+      return;
   };
 
-  const editTodos = () => {
-    const newTodos = [...todos];
-    newTodos[index] = editValue;
-    setTodos(newTodos);
-    setIsEditing(false);
-  };
-  const invertPinned = () => {
-    const newTodos = [...todos];
-    newTodos[index].isPinned = !isPinned;
-    setTodos(newTodos);
-  }
+  // const editTodos = () => {
+  //   const newTodos = [...todos];
+  //   newTodos[index] = editValue;
+  //   setTodos(newTodos);
+  //   setIsEditing(false);
+  // };
+  // const invertPinned = () => {
+  //   const newTodos = [...todos];
+  //   newTodos[index].isPinned = !isPinned;
+  //   setTodos(newTodos);
+  // }
 
   return (
     <div
