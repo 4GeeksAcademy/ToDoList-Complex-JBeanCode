@@ -23,6 +23,22 @@ export const Todo = ({ todoValue, setTodos, todos, id, isPinned, getToDos }) => 
       return;
   };
 
+    // const editTodos = async() => {
+    //       const response = await fetch("https://playground.4geeks.com/todo/todos/" + id, {
+    //   method: "PUT",
+    //   body: JSON.stringify(),
+    //         headers: {
+    //     "Content-Type": "application/json"
+    //   }  
+    // });
+    //   if (!response.ok) {
+    //     console.log("error: ", response.status, response.statusText);
+    //     return;
+    //   }
+    //     getToDos();
+    //     return;
+    //   };
+    
   // const editTodos = () => {
   //   const newTodos = [...todos];
   //   newTodos[index] = editValue;

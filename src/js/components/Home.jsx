@@ -36,6 +36,21 @@ const Home = () => {
     return data;
   };
 
+  const createUser = async() => {
+    const response = await fetch ("https://playground.4geeks.com/todo/users/JoshB", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      }
+    })
+    if(!response.ok){
+      getToDos();
+      return;
+    }
+    const data = await response.json();
+    return data;
+  }
+
   const getToDos = async() => {
     const response = await fetch("https://playground.4geeks.com/todo/users/JoshB");
     if(!response.ok) {
@@ -48,7 +63,7 @@ const Home = () => {
   }
 
   useEffect(()=>{
-    getToDos()
+    createUser()
   },[])
 
   return (
